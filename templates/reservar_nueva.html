@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block title %}Nueva Reserva · Kilómetros Solidarios{% endblock %}
+
+{% block content %}
+
+<div class="flex justify-center flex-1 items-center fade-in py-8">
+    <div class="w-full max-w-lg">
+        <a href="{% url 'mis_reservas' %}"
+            class="inline-flex items-center gap-2 text-slate-500 hover:text-brand-600 transition-colors mb-6 font-medium group text-sm">
+            <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18">
+                </path>
+            </svg>
+            Volver a mis reservas
+        </a>
+
+        <div
+            class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100/80 relative overflow-hidden">
+            <!-- Blobs decorativos -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-[100px] -z-10"></div>
+
+            <div class="text-center mb-8">
+                <div
+                    class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-50 text-brand-600 mb-4 ring-1 ring-brand-100 shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold text-slate-800">
+                    Nueva Reserva
+                </h1>
+                <p class="text-slate-500 mt-2 text-sm">Completa los datos para reservar tu bicicleta solideria.</p>
+            </div>
+
+            {% if error %}
+            <div
+                class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-r-lg text-sm mb-6 flex gap-3 shadow-sm">
+                <svg class="w-5 h-5 flex-shrink-0 text-red-500 mt-0.5" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <p>{{ error }}</p>
+            </div>
+            {% endif %}
+
+            <form method="post" class="space-y-5">
+                {% csrf_token %}
+
+                <div>
+                    <label for="franja_id" class="block text-sm font-semibold text-slate-700 mb-1.5">Franja
+                        horaria</label>
+                    <div class="relative">
+                        <select name="franja_id" id="franja_id" required
+                            class="w-full border border-slate-300 p-3 rounded-xl bg-slate-50 text-slate-700 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 appearance-none transition-all shadow-sm">
+                            <option value="" disabled selected>-- Selecciona una franja --</option>
+                            {% for franja in franjas %}
+                            <option value="{{ franja.id }}">{{ franja }}</option>
+                            {% endfor %}
+                        </select>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="bici_id" class="block text-sm font-semibold text-slate-700 mb-1.5">Bicicleta</label>
+                    <div class="relative">
+                        <select name="bici_id" id="bici_id" required disabled
+                            class="w-full border border-slate-200 p-3 rounded-xl bg-slate-100 text-slate-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 appearance-none transition-all shadow-sm cursor-not-allowed">
+                            <option value="" disabled selected>-- Primero selecciona una franja --</option>
+                        </select>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p id="cargando-bicis"
+                        class="text-sm font-medium text-brand-600 mt-2 hidden flex items-center gap-2">
+                        <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Cargando bicicletas disponibles...
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nombre completo</label>
+                    <input type="text" name="nombre" placeholder="Ej: Manuel García" required
+                        class="w-full border border-slate-300 p-3 rounded-xl bg-slate-50 text-slate-700 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all shadow-sm placeholder:text-slate-400">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
+                    {% if not es_gestor %}
+                    <input type="email" name="email" placeholder="tu@email.com" required
+                        class="w-full border border-slate-300 p-3 rounded-xl bg-slate-50 text-slate-700 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all shadow-sm placeholder:text-slate-400">
+                    {% else %}
+                    <input type="email" name="email" placeholder="Opcional para gestores"
+                        class="w-full border border-slate-300 p-3 rounded-xl bg-slate-50 text-slate-700 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all shadow-sm placeholder:text-slate-400 mb-2">
+                    <p
+                        class="text-xs text-emerald-600 font-medium flex items-start gap-1.5 mt-2 bg-emerald-50 p-2 rounded-lg border border-emerald-100">
+                        <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Como gestor, la reserva se confirmará directamente sin necesidad de validar el
+                            email.</span>
+                    </p>
+                    {% endif %}
+                </div>
+
+                <div class="pt-3">
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-brand-500 to-brand-600 text-white py-3.5 rounded-xl hover:shadow-lg hover:shadow-brand-500/30 hover:-translate-y-0.5 active:translate-y-0 transition-all font-bold text-lg flex justify-center items-center gap-2">
+                        <span>Confirmar reserva</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const franjaSelect = document.getElementById('franja_id');
+    const biciSelect = document.getElementById('bici_id');
+    const cargando = document.getElementById('cargando-bicis');
+
+    franjaSelect.addEventListener('change', async function () {
+        const franjaId = this.value;
+
+        // Reset bici select
+        biciSelect.innerHTML = '<option value="" disabled selected>-- Selecciona una bicicleta --</option>';
+        biciSelect.disabled = true;
+        biciSelect.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-300');
+        biciSelect.classList.add('bg-slate-100', 'text-slate-400', 'cursor-not-allowed', 'border-slate-200');
+
+        if (!franjaId) return;
+
+        // Show loading
+        cargando.classList.remove('hidden');
+
+        try {
+            const res = await fetch(`/api/bicis-disponibles/${franjaId}/`);
+            if (!res.ok) throw new Error('Error al cargar');
+            const data = await res.json();
+
+            biciSelect.innerHTML = '<option value="" disabled selected>-- Selecciona una bicicleta --</option>';
+
+            if (data.bicis.length === 0) {
+                biciSelect.innerHTML = '<option value="" disabled selected>No hay bicicletas disponibles</option>';
+            } else {
+                data.bicis.forEach(bici => {
+                    const opt = document.createElement('option');
+                    opt.value = bici.id;
+                    opt.textContent = `Bici ${bici.numero}`;
+                    biciSelect.appendChild(opt);
+                });
+                biciSelect.disabled = false;
+                biciSelect.classList.remove('bg-slate-100', 'text-slate-400', 'cursor-not-allowed', 'border-slate-200');
+                biciSelect.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-300');
+            }
+        } catch (e) {
+            biciSelect.innerHTML = '<option value="" disabled selected>Error al cargar bicicletas</option>';
+        } finally {
+            cargando.classList.add('hidden');
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Esperando confirmación · Kilómetros Solidarios{% endblock %}
+
+{% block content %}
+
+<div class="flex justify-center flex-1 items-center fade-in py-10 px-4">
+    <div class="w-full max-w-lg text-center">
+        <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-xl shadow-blue-500/10 border border-blue-100 relative overflow-hidden">
+            <!-- Blobs -->
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-blue-50 rounded-full blur-2xl"></div>
+            
+            <div class="relative z-10">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-blue-100 text-blue-500 mb-6 shadow-inner ring-8 ring-blue-50">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                </div>
+                
+                <h1 class="text-3xl font-black text-slate-800 mb-2">¡Revisa tu email!</h1>
+                <p class="text-slate-500 mb-1">Hemos enviado un correo de confirmación a:</p>
+                <p class="font-bold text-lg text-brand-600 mb-8 bg-brand-50 inline-block px-4 py-1.5 rounded-full border border-brand-100">{{ reserva.email }}</p>
+
+                <div class="text-left bg-slate-50 border border-slate-100 rounded-2xl p-6 mb-8 relative overflow-hidden group hover:border-blue-200 transition-colors">
+                    <div class="absolute right-0 top-0 h-full w-2 bg-blue-400"></div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center border-b border-slate-200/60 pb-3">
+                            <span class="text-slate-500 text-sm font-medium uppercase tracking-wider">Bicicleta</span>
+                            <span class="text-slate-800 font-bold text-lg">Bici {{ reserva.bicicleta.numero }}</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-slate-200/60 pb-3">
+                            <span class="text-slate-500 text-sm font-medium uppercase tracking-wider">Franja</span>
+                            <span class="text-slate-800 font-bold">{{ reserva.franja }}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-500 text-sm font-medium uppercase tracking-wider">Nombre</span>
+                            <span class="text-slate-800 font-bold text-right">{{ reserva.nombre }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Countdown -->
+                <div class="mb-8 p-6 bg-slate-50 rounded-2xl border border-slate-200/60">
+                    <p class="text-sm text-slate-500 font-medium uppercase tracking-wider mb-3">Tiempo restante para confirmar</p>
+                    <div id="countdown"
+                        class="text-5xl font-mono font-bold text-orange-500 shadow-inner bg-white border-2 border-orange-200 rounded-xl py-4 transition-colors duration-300">
+                        --:--
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200/60 rounded-2xl p-5 text-sm text-amber-800 mb-8 text-left shadow-sm flex gap-3 items-start">
+                    <svg class="w-6 h-6 shrink-0 text-amber-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div>
+                        <p class="font-bold flex-1">Abre tu email y haz clic en el enlace de confirmación antes de que acabe el tiempo.</p>
+                        <p class="mt-1 opacity-80">Si no confirmas, la plaza volverá a estar libre automáticamente.</p>
+                    </div>
+                </div>
+
+                <a href="{% url 'home' %}" id="btn-cancelar"
+                    class="inline-block bg-white text-red-500 border-2 border-red-200 px-6 py-3 rounded-xl font-bold hover:bg-red-50 hover:border-red-300 transition-colors">
+                    ✕ Cancelar reserva
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const RESERVA_ID = {{ reserva.id }};
+    let segundosRestantes = {{ segundos_restantes }};
+    let reservaConfirmada = false;
+
+    const countdownEl = document.getElementById('countdown');
+
+    function formatTime(s) {
+        const m = Math.floor(s / 60);
+        const sec = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+
+    function actualizarCountdown() {
+        if (segundosRestantes <= 0) {
+            countdownEl.textContent = '00:00';
+            countdownEl.classList.remove('text-orange-500', 'border-orange-200', 'bg-white');
+            countdownEl.classList.add('text-red-600', 'border-red-300', 'bg-red-50');
+            reservaConfirmada = true; // evitar beacon en redirect por expiración
+            window.location.href = '/';
+            return;
+        }
+
+        countdownEl.textContent = formatTime(segundosRestantes);
+
+        // Cambiar color cuando queda poco tiempo (< 1 min)
+        if (segundosRestantes <= 60) {
+            countdownEl.classList.remove('text-orange-500', 'border-orange-200', 'bg-white');
+            countdownEl.classList.add('text-red-600', 'border-red-300', 'bg-red-50');
+        }
+
+        segundosRestantes--;
+    }
+
+    // Iniciar countdown
+    actualizarCountdown();
+    setInterval(actualizarCountdown, 1000);
+
+    // Polling para detectar confirmación
+    async function checkEstado() {
+        try {
+            const res = await fetch(`/api/estado-reserva/${RESERVA_ID}/`);
+            if (!res.ok) return;
+            const data = await res.json();
+
+            if (data.estado === 'confirmada') {
+                reservaConfirmada = true;
+                window.location.href = `/resumen/${RESERVA_ID}/`;
+            } else if (data.estado === 'expirada') {
+                reservaConfirmada = true;
+                window.location.href = '/';
+            }
+        } catch (e) {
+            // Silenciar errores de red
+        }
+    }
+
+    // Polling cada 3 segundos
+    setInterval(checkEstado, 3000);
+
+    // Cancelar reserva al salir de la página (beacon)
+    function cancelarPendiente() {
+        if (!reservaConfirmada) {
+            navigator.sendBeacon(`/api/cancelar-pendiente/${RESERVA_ID}/`);
+        }
+    }
+
+    // Cancelar al navegar fuera o cerrar pestaña
+    window.addEventListener('pagehide', cancelarPendiente);
+
+    // Botón cancelar: marcar para evitar doble beacon
+    document.getElementById('btn-cancelar').addEventListener('click', function (e) {
+        cancelarPendiente();
+    });
+</script>
+
+<!-- Safelist Tailwind -->
+<div class="hidden text-red-600 border-red-300 bg-red-50 text-orange-500 border-orange-200 bg-white"></div>
+{% endblock %}

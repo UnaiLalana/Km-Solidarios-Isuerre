@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex justify-center flex-1 items-center fade-in py-8 px-4">
+    <div class="w-full max-w-md bg-white p-8 rounded-3xl shadow-xl border border-slate-200/60 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-bl-[100px] -z-10"></div>
+
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+            <div class="p-2.5 bg-red-100 text-red-600 rounded-xl">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                    </path>
+                </svg>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800">Reserva seleccionada</h2>
+        </div>
+
+        <div class="space-y-4 mb-8 text-sm">
+            <div class="flex justify-between items-center bg-slate-50 py-3 px-4 rounded-xl border border-slate-100">
+                <strong class="text-slate-500 uppercase tracking-wide text-xs">Bicicleta</strong>
+                <span class="text-slate-800 font-bold text-base" id="panel-bici">Bici {{ info_reserva.bicicleta.numero }}</span>
+            </div>
+            <div class="flex justify-between items-center py-2 px-4 border-b border-dashed border-slate-200">
+                <strong class="text-slate-500 uppercase tracking-wide text-xs">Franja</strong>
+                <span class="text-slate-800 font-medium" id="panel-franja">{{ info_reserva.franja.hora }}</span>
+            </div>
+            <div class="flex justify-between items-center py-2 px-4 border-b border-dashed border-slate-200">
+                <strong class="text-slate-500 uppercase tracking-wide text-xs">Nombre</strong>
+                <span class="text-slate-800 font-medium text-right" id="panel-nombre">{{ info_reserva.nombre }}</span>
+            </div>
+            <div class="flex justify-between items-center py-2 px-4">
+                <strong class="text-slate-500 uppercase tracking-wide text-xs">Email</strong>
+                <span class="text-slate-800 text-right truncate pl-4" id="panel-email">{{ info_reserva.email|default:"-" }}</span>
+            </div>
+        </div>
+
+        <div class="flex gap-3">
+            <button id="cerrar-panel"
+                class="w-1/2 bg-slate-100/80 text-slate-600 px-4 py-3 rounded-xl font-bold hover:bg-slate-200 hover:text-slate-800 transition-colors border border-slate-200"
+                onclick="location.href='/'">
+                Cancelar
+            </button>
+            <button id="borrar-reserva-panel"
+                class="w-1/2 flex items-center justify-center gap-2 bg-red-600 text-white px-4 py-3 rounded-xl font-bold hover:bg-red-700 hover:shadow-lg hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all"
+                onclick="location.href='/borrar_reserva/{{ info_reserva.id }}'">
+                <span>Eliminar</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

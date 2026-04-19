@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}Reservas · Kilómetros Solidarios{% endblock %}
+
+{% block content %}
+
+<!-- Tabs selectoras de hora en una sola línea -->
+<div class="mb-6 flex justify-center w-full">
+    <div
+        class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-white p-2 rounded-2xl shadow-[0_2px_15px_rgb(0,0,0,0.04)] border border-slate-200 max-w-full">
+
+        <!-- Grupo Mañana -->
+        <div class="flex items-center flex-wrap justify-center gap-1 sm:gap-2">
+            <div class="flex items-center gap-2 pr-2 border-r border-slate-100">
+                <div class="p-1 sm:p-1.5 bg-amber-50 rounded-lg text-amber-500">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                </div>
+                <span class="font-bold text-slate-700 text-xs sm:text-base hidden xs:block">Mañana</span>
+            </div>
+
+            <div class="flex flex-wrap gap-1 sm:gap-2">
+                {% for h in horas_unicas %}
+                {% if h < 14 %} <button
+                    class="tab-btn px-3 sm:px-5 py-2 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 border-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-brand-600 focus:outline-none whitespace-nowrap"
+                    data-target="grid-hora-{{ h }}" data-hora="{{ h }}">
+                    {{ h }}:00
+                    </button>
+                    {% endif %}
+                    {% endfor %}
+            </div>
+        </div>
+
+        <!-- Separador opcional en desktop -->
+        <div class="hidden md:block w-px h-8 bg-slate-100 mx-2"></div>
+
+        <!-- Grupo Tarde -->
+        <div class="flex items-center flex-wrap justify-center gap-1 sm:gap-2">
+            <div class="flex items-center gap-2 pr-2 border-r border-slate-100">
+                <div class="p-1 sm:p-1.5 bg-indigo-50 rounded-lg text-indigo-500">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                </div>
+                <span class="font-bold text-slate-700 text-xs sm:text-base hidden xs:block">Tarde</span>
+            </div>
+
+            <div class="flex flex-wrap gap-1 sm:gap-2">
+                {% for h in horas_unicas %}
+                {% if h >= 16 %}
+                <button
+                    class="tab-btn px-3 sm:px-5 py-2 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 border-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-brand-600 focus:outline-none whitespace-nowrap"
+                    data-target="grid-hora-{{ h }}" data-hora="{{ h }}">
+                    {{ h }}:00
+                </button>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Grids por Hora -->
+<div class="relative w-full pb-10">
+    {% for h in horas_unicas %}
+    <div id="grid-hora-{{ h }}" class="tab-pane hidden fade-in w-full max-w-7xl mx-auto space-y-4"
+        data-loaded="{% if h == hora_inicial %}true{% else %}false{% endif %}">
+        {% if h == hora_inicial %}
+        {% include "includes/_grid_hora_partial.html" with hora_list=grid_inicial hora_grouper=h %}
+        {% else %}
+        <!-- Skeleton o Loading Spinner -->
+        <div
+            class="flex flex-col items-center justify-center py-20 bg-white rounded-2xl border border-dashed border-slate-200">
+            <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-600 mb-4"></div>
+            <p class="text-slate-400 font-medium">Cargando bicicletas de las {{ h }}:00...</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<style>
+    .tab-active {
+        border-color: #0651ed !important;
+        background-color: #f0f5ff !important;
+        color: #0651ed !important;
+        box-shadow: 0 2px 8px 0 rgba(6, 81, 237, 0.1);
+    }
+
+    .subtab-active {
+        background-color: white !important;
+        color: #0651ed !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    @media (max-width: 767px) {
+        .slot-pane.hidden-mobile {
+            display: none !important;
+        }
+    }
+
+    @media (min-width: 640px) {
+        .xs\:block {
+            display: block;
+        }
+    }
+
+    @media (max-width: 639px) {
+        .xs\:block {
+            display: none;
+        }
+    }
+</style>
+<script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanes = document.querySelectorAll('.tab-pane');
+
+    async function loadHour(h, targetPane) {
+        if (targetPane.dataset.loaded === "true") {
+            // Re-init subtabs if needed (actually they stay initialized)
+            initSubTabs(targetPane);
+            return;
+        }
+
+        try {
+            const res = await fetch(`/api/grid-hora/${h}/`);
+            const data = await res.json();
+            targetPane.innerHTML = data.html;
+            targetPane.dataset.loaded = "true";
+            initSubTabs(targetPane);
+            // Ejecutar polling inmediatamente para sincronizar estados
+            actualizarGrid();
+        } catch (e) {
+            targetPane.innerHTML = '<div class="p-8 text-center text-red-500">Error al cargar datos. Reintenta.</div>';
+        }
+    }
+
+    function initSubTabs(hourPane) {
+        const subBtns = hourPane.querySelectorAll('.subtab-btn');
+        if (subBtns.length > 0 && !hourPane.querySelector('.subtab-active')) {
+            subBtns[0].click();
+        }
+    }
+
+    // Función global para los botones del partial (onclick="activateSubTab(...)")
+    window.activateSubTab = (btn, slotId) => {
+        const hourPane = btn.closest('.tab-pane');
+        const subBtns = hourPane.querySelectorAll('.subtab-btn');
+        const slots = hourPane.querySelectorAll('.slot-pane');
+
+        subBtns.forEach(b => b.classList.remove('subtab-active'));
+        slots.forEach(s => s.classList.add('hidden-mobile'));
+
+        btn.classList.add('subtab-active');
+        const target = document.getElementById(`slot-${slotId}`);
+        if (target) target.classList.remove('hidden-mobile');
+    };
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', async () => {
+            tabBtns.forEach(b => b.classList.remove('tab-active'));
+            tabPanes.forEach(p => p.classList.add('hidden'));
+
+            btn.classList.add('tab-active');
+            const targetId = btn.getAttribute('data-target');
+            const targetPane = document.getElementById(targetId);
+            const hora = btn.getAttribute('data-hora');
+
+            if (targetPane) {
+                targetPane.classList.remove('hidden');
+                await loadHour(hora, targetPane);
+            }
+        });
+    });
+
+    // Activar 10:00 por defecto al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+        const defaultBtn = document.querySelector('[data-target="grid-hora-{{ hora_inicial }}"]');
+        if (defaultBtn) defaultBtn.click();
+    });
+
+    // AJAX Polling logic (reused)
+    const IS_SUPERUSER = {% if user.is_superuser %}true{% else %} false{% endif %};
+    const ESTILOS_USER = {
+        libre: { add: ['border-slate-100', 'bg-white', 'shadow-[0_2px_8px_rgba(0,0,0,0.04)]', 'text-slate-700', 'hover:border-brand-400', 'hover:shadow-[0_4px_12px_rgb(6,81,237,0.12)]', 'hover:-translate-y-0.5', 'hover:text-brand-700'], blocked: false, svg: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path>' },
+        ocupada: { add: ['border-red-200', 'bg-red-50/50', 'text-red-500', 'opacity-80'], blocked: true, svg: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>' },
+        mia: { add: ['border-indigo-300', 'bg-indigo-50', 'text-indigo-700', 'ring-2', 'ring-indigo-500/20', 'shadow-sm'], blocked: true, svg: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>' },
+        bloqueada: { add: ['border-slate-200', 'bg-slate-50', 'text-slate-400', 'opacity-60'], blocked: true, svg: '' },
+    };
+    const ESTILOS_ADMIN = {
+        libre: { add: ['border-slate-100', 'bg-white', 'shadow-sm', 'text-slate-600', 'hover:shadow-sm', 'hover:border-brand-300'], blocked: true, svg: '' },
+        ocupada: { add: ['border-red-300', 'bg-red-50', 'text-red-700', 'hover:bg-red-100', 'hover:border-red-400', 'hover:shadow-sm', 'hover:-translate-y-0.5'], blocked: false, svg: '' },
+        mia: { add: ['border-indigo-300', 'bg-indigo-50', 'text-indigo-700', 'hover:bg-indigo-100', 'shadow-sm', 'ring-1', 'ring-indigo-500/20', 'hover:-translate-y-0.5'], blocked: false, svg: '' },
+        bloqueada: { add: ['border-slate-200', 'bg-slate-50', 'text-slate-400', 'opacity-70'], blocked: true, svg: '' },
+    };
+    const TODAS_CLASES = [
+        'border-transparent', 'bg-white', 'shadow-sm', 'text-slate-700', 'text-slate-600', 'hover:border-brand-400', 'hover:-translate-y-0.5', 'hover:text-brand-700',
+        'border-red-200', 'bg-red-50/50', 'text-red-500', 'opacity-80', 'opacity-70', 'opacity-60',
+        'border-red-300', 'bg-red-50', 'text-red-700', 'hover:bg-red-100', 'hover:border-red-400',
+        'border-indigo-300', 'bg-indigo-50', 'text-indigo-700', 'ring-2', 'ring-1', 'ring-indigo-500/20', 'hover:bg-indigo-100',
+        'border-slate-100', 'border-slate-200', 'bg-slate-100', 'bg-slate-50', 'text-slate-400', 'hover:shadow-sm', 'hover:border-brand-300',
+        'pointer-events-none', 'hover:shadow-[0_4px_12px_rgb(6,81,237,0.12)]', 'shadow-[0_2px_8px_rgba(0,0,0,0.04)]'
+    ];
+
+    function actualizarCelda(el, estado) {
+        const actual = el.dataset.estado;
+        if (actual === estado) return;
+        const ESTILOS = IS_SUPERUSER ? ESTILOS_ADMIN : ESTILOS_USER;
+        const estilo = ESTILOS[estado] || ESTILOS.libre;
+        el.classList.remove(...TODAS_CLASES);
+        el.classList.add(...estilo.add);
+        if (estilo.blocked) el.classList.add('pointer-events-none');
+        if (!IS_SUPERUSER) {
+            const svgEl = el.querySelector('.svg-icon');
+            if (svgEl) {
+                if (estilo.svg) { svgEl.innerHTML = estilo.svg; svgEl.classList.remove('hidden'); }
+                else { svgEl.classList.add('hidden'); }
+            }
+        }
+        el.dataset.estado = estado;
+    }
+
+    async function actualizarGrid() {
+        try {
+            const res = await fetch('/api/estado-grid/');
+            if (!res.ok) return;
+            const data = await res.json();
+            data.celdas.forEach(c => {
+                const el = document.querySelector(`[data-bici="${c.bici_id}"][data-franja="${c.franja_id}"]`);
+                if (el) actualizarCelda(el, c.estado);
+            });
+            updateSlotCounters(data.celdas);
+        } catch (e) { }
+    }
+
+    function updateSlotCounters(celdasData) {
+        const counts = {};
+        celdasData.forEach(c => {
+            if (!counts[c.franja_id]) counts[c.franja_id] = { disponibles: 0, total: 0 };
+            counts[c.franja_id].total++;
+            if (c.estado === 'libre') counts[c.franja_id].disponibles++;
+        });
+        document.querySelectorAll('.slot-counter').forEach(el => {
+            const f_id = parseInt(el.getAttribute('data-franja-id'));
+            if (counts[f_id]) {
+                const disp = counts[f_id].disponibles;
+                const total = counts[f_id].total;
+                if (disp === 0) { el.className = 'text-xs font-bold text-red-500 bg-red-50 px-2 py-1 rounded-md slot-counter'; el.textContent = 'Agotado'; }
+                else { el.className = 'text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md slot-counter'; el.textContent = `${disp}/${total} libres`; }
+            }
+        });
+    }
+
+    setInterval(actualizarGrid, 5000);
+</script>
+{% endblock %}

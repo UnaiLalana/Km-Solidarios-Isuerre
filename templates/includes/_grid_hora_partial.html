@@ -1,0 +1,79 @@
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-2">
+    <h3 class="text-xl sm:text-2xl font-black text-slate-800">Franja de {{ hora_grouper }}:00 a {{ hora_grouper|add:1 }}:00</h3>
+
+    <!-- Sub-selector de 15 min solo para MÓVIL -->
+    <div class="md:hidden flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+        {% for fila in hora_list %}
+        <button class="subtab-btn flex-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-500"
+            data-target="slot-{{ fila.franja.id }}" onclick="activateSubTab(this, '{{ fila.franja.id }}')">
+            {{ fila.franja.hora|date:"H:i" }}
+        </button>
+        {% endfor %}
+    </div>
+</div>
+
+{% for fila in hora_list %}
+<div id="slot-{{ fila.franja.id }}"
+    class="slot-pane bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden transition-all duration-300">
+
+    <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+            <span
+                class="text-base sm:text-lg font-black text-brand-700 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-100/50 shadow-inner flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                {{ fila.franja }}
+            </span>
+        </div>
+        <span class="slot-counter text-xs sm:text-sm font-semibold rounded-md min-w-[80px] text-right"
+            data-franja-id="{{ fila.franja.id }}">
+            ...
+        </span>
+    </div>
+
+    <div class="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-10 gap-3">
+        {% for celda in fila.celdas %}
+        {% if user.is_superuser %}
+        <a href="{% url 'info_reserva' celda.bicicleta.id celda.franja.id %}" data-bici="{{ celda.bicicleta.id }}"
+            data-franja="{{ celda.franja.id }}" class="celda group relative flex flex-col justify-center items-center rounded-xl py-2.5 sm:py-3 px-2 text-center transition-all duration-300 border-2
+                {% if celda.estado == 'ocupada' %} border-red-300 bg-red-50 text-red-700 hover:bg-red-100
+                {% elif celda.estado == 'mia' %} border-indigo-300 bg-indigo-50 text-indigo-700
+                {% elif celda.estado == 'bloqueada' %} border-slate-200 bg-slate-50 text-slate-400 opacity-70 pointer-events-none
+                {% else %} border-slate-100 bg-white shadow-sm text-slate-600 hover:border-brand-300
+                {% endif %}">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 mb-1 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                </path>
+            </svg>
+            <span class="text-[10px] sm:text-xs font-bold tracking-wide">Bici {{ celda.bicicleta.numero }}</span>
+        </a>
+        {% else %}
+        <a href="{% url 'reservar' celda.bicicleta.id celda.franja.id %}" data-bici="{{ celda.bicicleta.id }}"
+            data-franja="{{ celda.franja.id }}" data-estado="{{ celda.estado }}" class="celda group relative flex flex-col justify-center items-center rounded-xl py-2.5 sm:py-3 px-2 text-center transition-all duration-300 border-2
+                {% if celda.estado == 'ocupada' %} border-red-200 bg-red-50/50 text-red-500 opacity-80 pointer-events-none
+                {% elif celda.estado == 'mia' %} border-indigo-300 bg-indigo-50 text-indigo-700 ring-2 ring-indigo-500/20 shadow-sm pointer-events-none
+                {% elif celda.estado == 'bloqueada' %} border-slate-200 bg-slate-50 text-slate-400 opacity-60 pointer-events-none
+                {% else %} border-slate-100 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] text-slate-700 hover:border-brand-400 hover:shadow-[0_4px_12px_rgb(6,81,237,0.12)] hover:-translate-y-0.5 hover:text-brand-700
+                {% endif %}">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 mb-1 opacity-70 group-hover:text-brand-500 transition-all svg-icon {% if celda.estado == 'bloqueada' %}hidden{% endif %}"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {% if celda.estado == 'mia' %}
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                {% elif celda.estado == 'ocupada' %}
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                {% else %}
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path>
+                {% endif %}
+            </svg>
+            <span class="text-[10px] sm:text-xs font-bold tracking-wide">Bici {{ celda.bicicleta.numero }}</span>
+        </a>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}

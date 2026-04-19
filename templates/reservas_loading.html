@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Cargando Horarios · Kilómetros Solidarios{% endblock %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center min-h-[50vh] space-y-8 fade-in my-12">
+    <!-- Spinner -->
+    <div class="relative flex h-24 w-24">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-40"></span>
+        <span
+            class="relative inline-flex rounded-full h-24 w-24 bg-gradient-to-tr from-brand-600 to-emerald-400 shadow-xl flex items-center justify-center transition-transform hover:scale-105">
+            <svg class="w-12 h-12 text-white animate-spin drop-shadow-md" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                </path>
+            </svg>
+        </span>
+    </div>
+
+    <!-- Texto -->
+    <div
+        class="text-center bg-white p-8 rounded-2xl shadow-sm border border-slate-200/60 max-w-lg mx-auto transform transition duration-500 ease-in-out">
+        <h2 class="text-3xl font-extrabold text-slate-800 mb-4 tracking-tight flex items-center justify-center gap-3">
+            Cargando Horarios
+            <span class="flex space-x-2 pt-3">
+                <span class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+                <span class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+                <span class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+            </span>
+        </h2>
+        <p class="text-lg text-slate-600 leading-relaxed font-medium">
+            Estamos comprobando la disponibilidad de todas las bicicletas.
+        </p>
+        <p class="text-sm text-slate-400 mt-2">
+            Esto puede tardar unos segundos, gracias por tu paciencia...
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Redirigir a la vista con la tabla inmediatamente
+        // El navegador mantendrá esta pantalla visible mientras el servidor procesa la respuesta.
+        window.location.replace("{% url 'reservas_data' %}");
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Recuperar Reservas · Kilómetros Solidarios{% endblock %}
+
+{% block content %}
+
+<div class="flex justify-center flex-1 items-center fade-in py-8">
+    <div class="w-full max-w-lg">
+        <a href="{% url 'mis_reservas' %}" class="inline-flex items-center gap-2 text-slate-500 hover:text-brand-600 transition-colors mb-6 font-medium group text-sm">
+            <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Volver a mis reservas
+        </a>
+
+        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100/80 relative overflow-hidden">
+            <!-- Blobs decorativos -->
+            <div class="absolute top-0 left-0 w-32 h-32 bg-blue-50 rounded-br-[100px] -z-10"></div>
+            
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 text-blue-600 mb-4 ring-1 ring-blue-100 shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <h1 class="text-2xl font-bold text-slate-800">
+                    Recuperar Reservas
+                </h1>
+                <p class="text-slate-500 mt-2 text-sm">Si has perdido tus reservas, introduce tu Usuario ID para recuperarlas.</p>
+            </div>
+
+            <form method="post" class="space-y-5">
+                {% csrf_token %}
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Usuario ID</label>
+                    <input type="text" name="usuario_id" placeholder="Ej: 123e4567-e89b-12d3..." required
+                        value="{{ usuario_id|default:'' }}"
+                        class="w-full border border-slate-300 p-3 rounded-xl bg-slate-50 text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-sm font-mono text-sm placeholder:font-sans placeholder:text-slate-400">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3.5 rounded-xl hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 active:translate-y-0 transition-all font-bold text-lg flex justify-center items-center gap-2">
+                        <span>Buscar reservas</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </div>
+            </form>
+
+            {% if encontradas == True %}
+            <div class="mt-8 mb-4 bg-amber-50 border border-amber-200 text-amber-800 p-5 rounded-xl shadow-sm relative overflow-hidden">
+                <div class="absolute -right-4 -top-4 text-amber-500/10">
+                    <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+                </div>
+                <strong class="font-bold flex items-center text-lg mb-3 gap-2 relative z-10">
+                    <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    ¡Importante!
+                </strong>
+                <span class="block mb-3 text-sm relative z-10 w-11/12">Tu nuevo y <b>único Usuario ID</b> a partir de ahora es:</span>
+                <div class="text-center mb-4 relative z-10">
+                    <span class="bg-white px-4 py-3 rounded-xl tracking-wider text-base sm:text-lg font-mono font-bold shadow-inner border border-amber-200/60 select-all block break-all text-amber-700 ring-4 ring-white/50">
+                        {{ nuevo_usuario_id }}
+                    </span>
+                </div>
+                <p class="text-sm mt-4 border-t border-amber-200/60 pt-4 relative z-10">Por favor, <strong>cópialo y guárdalo</strong>. Si sigues usando tu ID antiguo <span class="font-mono text-xs opacity-70">«{{ usuario_id }}»</span>, perderás el trazado de las reservas.</p>
+            </div>
+
+            <div class="mt-6 border border-emerald-100 bg-emerald-50/50 rounded-xl p-6">
+                <h2 class="text-lg font-bold text-emerald-800 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Reservas recuperadas
+                </h2>
+                <div class="space-y-3">
+                    {% for reserva in reservas %}
+                    <div class="bg-white rounded-xl p-4 shadow-sm border border-emerald-100 flex items-center gap-4">
+                        <div class="bg-emerald-100 text-emerald-700 p-2.5 rounded-lg shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-800 tracking-wide text-sm">Bici {{ reserva.bicicleta.numero }}</p>
+                            <p class="text-slate-500 text-xs mt-0.5 font-medium">{{ reserva.franja }}</p>
+                            <p class="text-slate-500 text-xs">{{ reserva.nombre }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <a href="{% url 'mis_reservas' %}"
+                    class="mt-5 w-full block bg-emerald-600 text-white px-4 py-3 rounded-xl font-bold hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-500/20 hover:-translate-y-0.5 transition-all text-sm text-center">
+                    Ver todas mis reservas
+                </a>
+            </div>
+            {% elif encontradas == False %}
+            <div class="mt-6 bg-red-50 border border-red-200 rounded-xl p-6 text-center shadow-sm">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-red-100 text-red-500 mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <p class="text-red-700 font-bold text-lg">No se encontraron reservas</p>
+                <p class="text-red-500 text-sm mt-2">con el ID <span class="font-mono bg-white px-1.5 py-0.5 rounded border border-red-200 text-xs">{{ usuario_id }}</span></p>
+                <p class="text-slate-500 text-xs mt-4">Verifica que el ID sea correcto o que no haya caducado.</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

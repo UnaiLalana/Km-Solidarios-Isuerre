@@ -1,0 +1,455 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block header_sponsors %}{% endblock %}
+{% block header_main_logos %}{% endblock %}
+
+{% block title %}Inicio · Kilómetros Solidarios{% endblock %}
+
+{% block content %}
+<!-- Hero Section / Descripción Animada -->
+<section
+    class="w-full bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-12 mb-6 sm:mb-8 shadow-sm flex flex-col md:flex-row items-center gap-8 fade-in relative overflow-hidden min-h-[500px] md:min-h-[450px] group">
+
+    <!-- Contenedor 1: Evento Kilómetros Solidarios -->
+    <div id="hero-evento"
+        class="absolute inset-0 p-6 sm:p-12 flex flex-col md:flex-row items-center gap-8 transition-all duration-[2000ms] ease-in-out transform translate-x-0 opacity-100 bg-white">
+        <div class="flex-1 space-y-6 w-full relative z-10 flex flex-col items-center md:items-start text-center md:text-left">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-sm font-semibold border border-brand-100 shadow-sm w-max">
+                <span class="relative flex h-2 w-2">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                </span>
+                Isuerre, 18 de abril de  2026
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-800 leading-tight">
+                Pedalea por una <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-emerald-500">Buena
+                    Causa</span>
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl">
+                Únete a la III edición de Kilómetros Solidarios en Isuerre. Un evento deportivo y solidario donde cada
+                pedalada suma. Reserva tu bicicleta, elige tu horario y acompáñanos en esta jornada inolvidable.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                <a href="{% url 'reservas' %}"
+                    class="w-full sm:w-auto bg-gradient-to-r from-brand-600 to-emerald-500 text-white px-8 py-3.5 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-brand-500/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-sm border border-brand-500/20">
+                    Reservar Bicicleta
+                    <svg class="w-5 h-5 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+                <a href="https://isuerre.com/2026/01/16/iii-km-solidarios-isuerre-2026/" target="_blank"
+                    class="w-full sm:w-auto bg-white/90 backdrop-blur-sm text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-white px-8 py-3.5 rounded-xl font-bold text-lg transition-all flex items-center justify-center shadow-sm">
+                    Saber Más
+                </a>
+            </div>
+        </div>
+        <div class="flex-1 w-full max-w-sm md:max-w-md absolute md:relative inset-0 md:inset-auto flex justify-center items-center md:items-start mt-0 md:mt-0 opacity-[0.22] md:opacity-100 pointer-events-none md:pointer-events-auto z-0 transition-opacity">
+            <img src="{% static 'img/logo_evento.png' %}" alt="Kilómetros Solidarios"
+                class="w-4/5 md:w-full object-contain drop-shadow-2xl scale-125 md:scale-100 hidden md:block">
+        </div>
+    </div>
+
+    <!-- Contenedor 2: Causa Solidaria Parkinson Aragón -->
+    <div id="hero-causa"
+        class="absolute inset-0 p-6 sm:p-12 flex flex-col md:flex-row items-center gap-8 transition-all duration-[2000ms] ease-in-out transform translate-x-full opacity-0 bg-white">
+        <div class="flex-1 space-y-6 w-full relative z-10 flex flex-col items-center md:items-start text-center md:text-left">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-sm font-semibold border border-blue-100 shadow-sm w-max">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                    </path>
+                </svg>
+                Causa Solidaria
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-800 leading-tight">
+                A beneficio de <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500 block sm:inline mt-2 sm:mt-0">Parkinson
+                    Aragón</span>
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl">
+                Todo lo recaudado irá destinado a la asociación Parkinson Aragón. Tu participación es vital para ayudar
+                a mejorar la calidad de vida de las personas afectadas y sus familias.
+            </p>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                <a href="https://parkinsonaragon.com/" target="_blank"
+                    class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3.5 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-sm border border-blue-500/20">
+                    Conoce la Asociación
+                </a>
+            </div>
+        </div>
+        <div class="flex-1 w-full max-w-sm md:max-w-md absolute md:relative inset-0 md:inset-auto flex justify-center items-center md:items-start mt-0 md:mt-0 opacity-[0.22] md:opacity-100 pointer-events-none md:pointer-events-auto z-0 transition-opacity">
+            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-64 bg-gradient-to-br from-blue-100 to-indigo-50 rounded-full blur-3xl opacity-50 md:hidden">
+            </div>
+            <img src="{% static 'img/parkinson_aragon.webp' %}" alt="Parkinson Aragón"
+                class="relative z-10 w-4/5 md:w-full object-contain drop-shadow-xl scale-110 md:scale-95 hidden md:block">
+        </div>
+    </div>
+
+    <!-- Botones de Control -->
+    <button id="btn-prev"
+        class="absolute left-1 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 backdrop-blur-sm text-slate-800 rounded-full flex items-center justify-center shadow-md transition-all z-20 opacity-0 md:opacity-0 md:group-hover:opacity-70 focus:opacity-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button id="btn-next"
+        class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 backdrop-blur-sm text-slate-800 rounded-full flex items-center justify-center shadow-md transition-all z-20 opacity-0 md:opacity-0 md:group-hover:opacity-70 focus:opacity-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+
+    <!-- Indicadores Inferiores -->
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+        <button id="dot-1" class="w-3 h-3 rounded-full bg-brand-500 transition-all duration-300"></button>
+        <button id="dot-2"
+            class="w-3 h-3 rounded-full bg-slate-200 hover:bg-slate-300 transition-all duration-300"></button>
+    </div>
+</section>
+
+<!-- Información del Evento -->
+<section class="w-full fade-in mb-6 sm:mb-8" style="animation-delay: 0.1s;">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
+            <div class="p-2 bg-slate-100 rounded-lg">
+                <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            Sobre la Jornada
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+        <!-- Bloque 1: Qué es -->
+        <div
+            class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                    </path>
+                </svg>
+                El Reto Solidario
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+                Kilómetros Solidarios en Isuerre es un evento ciclista estático al aire libre. Distribuimos turnos a lo
+                largo del día para que todas las personas, independientemente de su nivel, puedan pedalear y aportar su
+                granito de arena.
+            </p>
+        </div>
+
+        <!-- Bloque 2: Cómo Funciona -->
+        <div
+            class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                ¿Cómo participar?
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+                Es muy sencillo. Revisa las franjas horarias disponibles y reserva tu bicicleta desde nuestra
+                plataforma. Solo necesitas traer ropa cómoda, ganas de pasarlo bien y nosotros nos encargamos del resto.
+                ¡Cada participante cuenta!
+            </p>
+        </div>
+
+        <!-- Bloque 3: Linea 0 -->
+        <div
+            class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+                Fila Cero
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+                Si no puedes participar en el evento, puedes colaborar con nosotros a través de la Fila Cero. Tu donación
+                ayudará a mejorar la calidad de vida de las personas afectadas por el Parkinson y sus familias. Visita
+                nuestra página de donaciones para más información.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Bento Grid de Organización y Colaboradores -->
+<section class="w-full mb-6 sm:mb-8 fade-in" style="animation-delay: 0.2s;">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
+            <div class="p-2 bg-slate-100 rounded-lg">
+                <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                    </path>
+                </svg>
+            </div>
+            Organización y Colaboradores
+        </h2>
+    </div>
+
+    <!-- Layout Grid Tipo Bento (3 Campos) -->
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border border-slate-200/60 shadow-sm bg-white rounded-2xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-slate-100 min-h-[400px]">
+
+        <!-- Izquierda / Grande: Ayuntamiento de Isuerre -->
+        <a href="https://www.isuerre.com/" target="_blank"
+            class="group col-span-1 lg:col-span-2 p-8 sm:p-12 hover:bg-slate-50/50 transition-colors flex flex-col justify-center items-center relative overflow-hidden h-full">
+            <div
+                class="absolute inset-0 bg-gradient-to-br from-transparent to-brand-50/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+            <p class="text-sm font-bold text-brand-600 uppercase tracking-widest mb-6 relative z-10 text-center">
+                Organiza</p>
+            <img src="{% static 'img/isuerre.png' %}" alt="Ayuntamiento de Isuerre"
+                class="h-40 sm:h-52 object-contain drop-shadow-sm group-hover:drop-shadow-xl group-hover:scale-105 transition-all duration-500 relative z-10">
+            <p class="text-xl font-bold text-slate-800 uppercase tracking-widest mt-6 relative z-10 text-center">
+                Ayuntamiento de Isuerre
+            </p>
+        </a>
+
+        <!-- Derecha: Colaboradores Apilados -->
+        <div class="col-span-1 flex flex-col divide-y divide-slate-100 h-full">
+            <!-- Arriba: Pintaso -->
+            <a href="https://asociacion-cultural-pintaso.webnode.es/" target="_blank"
+                class="group p-8 hover:bg-slate-50/50 transition-colors flex flex-col justify-center items-center flex-1">
+                <p class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-4">Colabora</p>
+                <img src="{% static 'img/pintaso.png' %}" alt="Asociación Cultural Pintaso"
+                    class="h-24 object-contain drop-shadow-sm group-hover:drop-shadow-lg group-hover:scale-105 transition-all duration-500">
+                <p class="text-l font-bold text-slate-800 uppercase tracking-widest mt-6 relative z-10 text-center">
+                    Asociación Cultural Pintaso
+                </p>
+            </a>
+
+            <!-- Abajo: Club Hípico -->
+            <a href="https://www.instagram.com/clubhipicocaballito/" target="_blank"
+                class="group p-8 hover:bg-slate-50/50 transition-colors flex flex-col justify-center items-center flex-1 bg-slate-50/30">
+                <p class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-4">Colabora</p>
+                <img src="{% static 'img/club_hipico.webp' %}" alt="Club Hípico Caballito"
+                    class="h-32 w-32 object-contain rounded-full shadow-md group-hover:shadow-lg group-hover:rotate-6 transition-all duration-500 border-2 border-slate-100">
+                <p class="text-l font-bold text-slate-800 uppercase tracking-widest mt-6 relative z-10 text-center">
+                    Club Hípico Caballito Loco
+                </p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Carrusel de Imágenes (Placeholder) -->
+<section class="w-full fade-in" style="animation-delay: 0.3s;">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
+            <div class="p-2 bg-slate-100 rounded-lg">
+                <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                    </path>
+                </svg>
+            </div>
+            Galería del Evento
+        </h2>
+    </div>
+
+    <!-- Placeholder UI para el Carrusel -->
+    <div class="w-full bg-slate-100 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col items-center justify-center text-slate-400 overflow-hidden relative group"
+        style="height: 350px;">
+
+        <!-- Carrusel Fake Items (Blurred) -->
+        <div class="absolute inset-x-0 inset-y-0 flex gap-4 p-8 overflow-hidden opacity-40 blur-sm mix-blend-multiply">
+            <div class="w-1/3 bg-slate-300 rounded-xl h-full animate-pulse"></div>
+            <div class="w-1/3 bg-slate-200 rounded-xl h-full animate-pulse transition delay-150"></div>
+            <div class="w-1/3 bg-slate-300 rounded-xl h-full animate-pulse transition delay-300"></div>
+        </div>
+
+        <!-- Mensaje Central -->
+        <div
+            class="z-10 bg-white/90 backdrop-blur-md p-8 sm:p-12 rounded-3xl shadow-xl text-center border border-white/50 transform group-hover:-translate-y-2 transition-transform duration-500 flex flex-col items-center mx-4">
+            <div
+                class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center mb-6 text-brand-500 shadow-inner">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z">
+                    </path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </div>
+            <h3 class="font-bold text-xl sm:text-2xl text-slate-800 mb-2">Próximamente: Las mejores fotos</h3>
+            <p class="text-sm sm:text-base text-slate-500 max-w-sm">
+                Cuando finalice el evento, aquí publicaremos un carrusel interactivo con las fotografías de la jornada.
+                ¡Sonríe a la cámara!
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Safelist para Tailwind CDN -->
+<div class="hidden -translate-x-full"></div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const heroEvento = document.getElementById('hero-evento');
+        const heroCausa = document.getElementById('hero-causa');
+        const dot1 = document.getElementById('dot-1');
+        const dot2 = document.getElementById('dot-2');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        let isShowingEvento = true;
+        let slideInterval;
+        let isAnimating = false;
+
+        function slide(outgoing, incoming, incomingDot, outgoingDot, direction = 'left') {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const incomingStartPos = direction === 'left' ? 'translate-x-full' : '-translate-x-full';
+            const outgoingEndPos = direction === 'left' ? '-translate-x-full' : 'translate-x-full';
+
+            // 1. Instantly move incoming to the correct start side and make it visible but transparent
+            incoming.classList.remove('transition-all', 'duration-[2000ms]', 'ease-in-out', '-translate-x-full', 'translate-x-full', 'translate-x-0', 'opacity-100');
+            incoming.classList.add(incomingStartPos, 'opacity-0');
+
+            // Force reflow
+            void incoming.offsetWidth;
+
+            // 2. Re-enable transitions
+            incoming.classList.add('transition-all', 'duration-[2000ms]', 'ease-in-out');
+
+            // 3. Move outgoing to its end position
+            outgoing.classList.remove('translate-x-0', 'opacity-100');
+            outgoing.classList.add(outgoingEndPos, 'opacity-0');
+
+            // 4. Move incoming to center
+            incoming.classList.remove(incomingStartPos, 'opacity-0');
+            incoming.classList.add('translate-x-0', 'opacity-100');
+
+            // 5. Update Dots
+            incomingDot.classList.replace('bg-slate-200', 'bg-brand-500');
+            if (incomingDot.id === 'dot-1') {
+                 incomingDot.classList.add('bg-brand-500');
+                 incomingDot.classList.remove('bg-slate-200');
+            }
+            incomingDot.classList.remove('hover:bg-slate-300');
+
+            outgoingDot.classList.replace('bg-brand-500', 'bg-slate-200');
+            outgoingDot.classList.add('hover:bg-slate-300');
+
+            setTimeout(() => {
+                isAnimating = false;
+            }, 2000);
+        }
+
+        function showEvento(direction = 'left') {
+            if (isShowingEvento) return;
+            slide(heroCausa, heroEvento, dot1, dot2, direction);
+            isShowingEvento = true;
+        }
+
+        function showCausa(direction = 'left') {
+            if (!isShowingEvento) return;
+            slide(heroEvento, heroCausa, dot2, dot1, direction);
+            isShowingEvento = false;
+        }
+
+        function toggleSlide(direction = 'left') {
+            if (isShowingEvento) {
+                showCausa(direction);
+            } else {
+                showEvento(direction);
+            }
+        }
+
+        function startTimer() {
+            slideInterval = setInterval(toggleSlide, 20000);
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            startTimer();
+        }
+
+        dot1.addEventListener('click', () => {
+            if (!isShowingEvento && !isAnimating) {
+                showEvento();
+                resetTimer();
+            }
+        });
+
+        dot2.addEventListener('click', () => {
+            if (isShowingEvento && !isAnimating) {
+                showCausa();
+                resetTimer();
+            }
+        });
+
+        btnPrev.addEventListener('click', () => {
+            if (!isAnimating) {
+                toggleSlide('right');
+                resetTimer();
+            }
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (!isAnimating) {
+                toggleSlide('left');
+                resetTimer();
+            }
+        });
+
+        // Start automatic sliding
+        startTimer();
+
+        // Swipe Gestures for Mobile
+        const heroSection = document.querySelector('section.group');
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        heroSection.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        heroSection.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const threshold = 50;
+            const swipeDistance = touchEndX - touchStartX;
+            
+            if (Math.abs(swipeDistance) > threshold) {
+                if (swipeDistance > 0) {
+                    // Swipe Right (Prev)
+                    if (!isAnimating) {
+                        toggleSlide('right');
+                        resetTimer();
+                    }
+                } else {
+                    // Swipe Left (Next)
+                    if (!isAnimating) {
+                        toggleSlide('left');
+                        resetTimer();
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Aviso Legal · Kilómetros Solidarios{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-6 fade-in">
+    <div class="mb-10 text-center">
+        <h1 class="text-4xl font-extrabold text-slate-800 mb-4">Aviso <span class="text-brand-600">Legal</span></h1>
+        <p class="text-slate-500">Última actualización: 17 de marzo de 2026</p>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 p-8 md:p-12 space-y-10 text-slate-600 leading-relaxed">
+        <section>
+            <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span class="w-8 h-8 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center text-sm">01</span>
+                Datos Identificativos
+            </h2>
+            <p>
+                En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se facilitan los siguientes datos:
+            </p>
+            <ul class="mt-4 space-y-2 list-disc list-inside bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                <li><strong>Titular:</strong> Ayuntamiento de Isuerre</li>
+                <li><strong>NIF:</strong> P5012900F</li>
+                <li><strong>Dirección:</strong> Calle Mayor, 6, 50687 Isuerre, Zaragoza</li>
+                <li><strong>Contacto:</strong> isuerre@dpz.es</li>
+                <li><strong>Sitio Web:</strong> Kilómetros Solidarios Isuerre III</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span class="w-8 h-8 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center text-sm">02</span>
+                Objeto y Ámbito de Aplicación
+            </h2>
+            <p>
+                Este sitio web tiene como finalidad facilitar la gestión de reservas de bicicletas para el evento benéfico <strong>Kilómetros Solidarios Isuerre III</strong>. El acceso y uso de este portal atribuye la condición de USUARIO e implica la aceptación de los términos establecidos en este documento.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span class="w-8 h-8 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center text-sm">03</span>
+                Condiciones de Uso
+            </h2>
+            <p>
+                El usuario se compromete a hacer un uso adecuado de los contenidos y servicios (como el sistema de reservas) que el Ayuntamiento de Isuerre ofrece a través de su portal. Se prohíbe el uso de la plataforma para fines ilícitos, fraudulentos o que perjudiquen la organización del evento.
+            </p>
+            <p class="mt-4 italic">
+                La reserva de una bicicleta a través de esta web no garantiza la disponibilidad física inmediata en caso de retrasos técnicos o mecánicos ajenos a la organización.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span class="w-8 h-8 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center text-sm">04</span>
+                Exclusión de Garantías y Responsabilidad
+            </h2>
+            <p>
+                El Ayuntamiento de Isuerre no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span class="w-8 h-8 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center text-sm">05</span>
+                Propiedad Intelectual
+            </h2>
+            <p>
+                Todos los contenidos del portal (logotipos, imágenes, textos, iconos, etc.) son propiedad del <strong>Ayuntamiento de Isuerre</strong> o de terceros vinculados al evento. Queda prohibida la reproducción parcial o total de dichos elementos sin autorización previa.
+            </p>
+        </section>
+    </div>
+
+    <div class="mt-12 text-center">
+        <a href="{% url 'home' %}" class="inline-flex items-center gap-2 text-slate-400 hover:text-brand-600 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Volver al inicio
+        </a>
+    </div>
+</div>
+{% endblock %}
